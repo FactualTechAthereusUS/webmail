@@ -15,7 +15,7 @@ const nextConfig = {
   
   // Environment variables
   env: {
-    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || 'https://portal.aurafarming.co/api',
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || 'https://api.aurafarming.co/api',
   },
   
   // API rewrites to DigitalOcean backend
@@ -23,7 +23,7 @@ const nextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: `${process.env.NEXT_PUBLIC_API_URL || 'https://portal.aurafarming.co/api'}/:path*`
+        destination: `${process.env.NEXT_PUBLIC_API_URL || 'https://api.aurafarming.co/api'}/:path*`
       }
     ]
   },
