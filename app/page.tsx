@@ -138,17 +138,17 @@ export default function WebmailPage() {
     try {
       console.log(`📬 Fetching emails for folder: ${activeFolder}, user: ${actualUserId}`)
       
-      // FIXED: Use different endpoints based on folder
-      let endpoint = `${API_URL}/api/emails/inbox/1`; // Default to inbox
+      // FIXED: Use correct user ID in endpoints instead of hardcoded 1
+      let endpoint = `${API_URL}/api/emails/inbox/${actualUserId}`; // Use actual user ID
       
       if (activeFolder === 'sent') {
-        endpoint = `${API_URL}/api/emails/sent/1`;
+        endpoint = `${API_URL}/api/emails/sent/${actualUserId}`;
       } else if (activeFolder === 'starred') {
-        endpoint = `${API_URL}/api/emails/inbox/1`; // We'll filter starred on frontend
+        endpoint = `${API_URL}/api/emails/starred/${actualUserId}`;
       } else if (activeFolder === 'archive') {
-        endpoint = `${API_URL}/api/emails/inbox/1`; // We'll filter archived on frontend  
+        endpoint = `${API_URL}/api/emails/archive/${actualUserId}`;  
       } else if (activeFolder === 'trash') {
-        endpoint = `${API_URL}/api/emails/inbox/1`; // We'll filter trash on frontend
+        endpoint = `${API_URL}/api/emails/trash/${actualUserId}`;
       }
       
       console.log(`🔑 Using token: ${actualToken?.substring(0, 20)}...`)
