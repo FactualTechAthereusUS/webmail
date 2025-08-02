@@ -18,15 +18,7 @@ const nextConfig = {
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || 'https://api.aurafarming.co/api',
   },
   
-  // API rewrites to DigitalOcean backend
-  async rewrites() {
-    return [
-      {
-        source: '/api/:path*',
-        destination: `${process.env.NEXT_PUBLIC_API_URL || 'https://api.aurafarming.co/api'}/:path*`
-      }
-    ]
-  },
+  // No rewrites needed - frontend will call API directly via NEXT_PUBLIC_API_URL
   
   // Headers for security and performance
   async headers() {
