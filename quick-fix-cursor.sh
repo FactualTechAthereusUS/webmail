@@ -1,0 +1,1 @@
+mkdir -p /var/mail/vhosts/aurafarming.co/cursor/{new,cur,tmp} && chown -R vmail:vmail /var/mail/vhosts/aurafarming.co/cursor && chmod -R 750 /var/mail/vhosts/aurafarming.co/cursor && pm2 restart all && echo "✅ cursor mailbox fixed!"

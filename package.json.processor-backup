@@ -1,0 +1,34 @@
+{
+  "name": "auramail-global-processor",
+  "version": "1.0.0",
+  "description": "Global Email Processor for 50K+ Users - Auto-scaling Architecture",
+  "main": "global-email-processor.js",
+  "scripts": {
+    "start": "node global-email-processor.js",
+    "dev": "nodemon global-email-processor.js",
+    "test": "node test-processor.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.6.0",
+    "chokidar": "^3.5.3",
+    "bcrypt": "^5.1.0",
+    "fs-extra": "^11.1.1",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  },
+  "keywords": [
+    "email",
+    "processing", 
+    "scalable",
+    "global",
+    "monitoring",
+    "50k-users"
+  ],
+  "author": "AuraMail Production Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
