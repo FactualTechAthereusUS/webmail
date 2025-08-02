@@ -129,6 +129,23 @@ const server = http.createServer(async (req, res) => {
         [1, email, hashedPassword]
       );
 
+      // 🔧 FIX: Create mailbox directory for new user
+      try {
+        const { exec } = require('child_process');
+        const { promisify } = require('util');
+        const execAsync = promisify(exec);
+        
+        const maildirPath = `/var/mail/vhosts/aurafarming.co/${username}`;
+        await execAsync(`mkdir -p ${maildirPath}/{new,cur,tmp}`);
+        await execAsync(`chown -R vmail:vmail ${maildirPath}`);
+        await execAsync(`chmod -R 750 ${maildirPath}`);
+        
+        console.log('✅ Mailbox created:', maildirPath);
+      } catch (error) {
+        console.error('❌ Failed to create mailbox:', error);
+        // Continue anyway - user is created in DB
+      }
+
       console.log('New user registered:', { id: result.insertId, email: email });
 
       res.writeHead(201);

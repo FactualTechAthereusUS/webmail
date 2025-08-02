@@ -94,16 +94,19 @@ export default function WebmailPage() {
     }
   }
 
-  // Check for existing login on mount
+  // Check for existing login on mount (client-side only to prevent hydration issues)
   useEffect(() => {
-    const savedToken = localStorage.getItem('auramail_token')
-    const savedUser = localStorage.getItem('auramail_user')
-    
-    if (savedToken && savedUser) {
-      setToken(savedToken)
-      setUser(JSON.parse(savedUser))
-      setLoginMode(false)
-      fetchEmails(JSON.parse(savedUser).id, savedToken)
+    // Only run on client side to prevent hydration mismatch
+    if (typeof window !== 'undefined') {
+      const savedToken = localStorage.getItem('auramail_token')
+      const savedUser = localStorage.getItem('auramail_user')
+      
+      if (savedToken && savedUser) {
+        setToken(savedToken)
+        setUser(JSON.parse(savedUser))
+        setLoginMode(false)
+        fetchEmails(JSON.parse(savedUser).id, savedToken)
+      }
     }
   }, [])
 
@@ -137,6 +140,7 @@ export default function WebmailPage() {
     setIsLoading(true)
     try {
       console.log(`📬 Fetching emails for folder: ${activeFolder}, user: ${actualUserId}`)
+      console.log(`👤 Current logged user: ${user?.email || "NO USER"}, Token exists: ${!!actualToken}`)
       
       // FIXED: Use correct user ID in endpoints instead of hardcoded 1
       let endpoint = `${API_URL}/api/emails/inbox/${actualUserId}`; // Use actual user ID
@@ -164,6 +168,7 @@ export default function WebmailPage() {
       if (response.ok) {
         const data = await response.json()
         console.log(`✅ Fetched ${data.emails?.length || 0} emails for ${activeFolder}`)
+        console.log(`📧 API Response:`, data)
         
         let filteredEmails = data.emails || [];
         
@@ -682,7 +687,7 @@ export default function WebmailPage() {
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 bg-gradient-to-br from-gray-600 to-gray-700 rounded-lg flex items-center justify-center flex-shrink-0">
                     <span className="text-xs font-medium text-white">
-                      {email.from_email[0].toUpperCase()}
+                      {email.from_email?.[0]?.toUpperCase() || 'U'}
                     </span>
                   </div>
                   
