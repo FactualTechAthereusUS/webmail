@@ -94,19 +94,16 @@ export default function WebmailPage() {
     }
   }
 
-  // Check for existing login on mount (client-side only to prevent hydration issues)
+  // Check for existing login on mount
   useEffect(() => {
-    // Only run on client side to prevent hydration mismatch
-    if (typeof window !== 'undefined') {
-      const savedToken = localStorage.getItem('auramail_token')
-      const savedUser = localStorage.getItem('auramail_user')
-      
-      if (savedToken && savedUser) {
-        setToken(savedToken)
-        setUser(JSON.parse(savedUser))
-        setLoginMode(false)
-        fetchEmails(JSON.parse(savedUser).id, savedToken)
-      }
+    const savedToken = localStorage.getItem('auramail_token')
+    const savedUser = localStorage.getItem('auramail_user')
+    
+    if (savedToken && savedUser) {
+      setToken(savedToken)
+      setUser(JSON.parse(savedUser))
+      setLoginMode(false)
+      fetchEmails(JSON.parse(savedUser).id, savedToken)
     }
   }, [])
 
@@ -140,7 +137,6 @@ export default function WebmailPage() {
     setIsLoading(true)
     try {
       console.log(`📬 Fetching emails for folder: ${activeFolder}, user: ${actualUserId}`)
-      console.log(`👤 Current logged user: ${user?.email || "NO USER"}, Token exists: ${!!actualToken}`)
       
       // FIXED: Use correct user ID in endpoints instead of hardcoded 1
       let endpoint = `${API_URL}/api/emails/inbox/${actualUserId}`; // Use actual user ID
@@ -168,7 +164,6 @@ export default function WebmailPage() {
       if (response.ok) {
         const data = await response.json()
         console.log(`✅ Fetched ${data.emails?.length || 0} emails for ${activeFolder}`)
-        console.log(`📧 API Response:`, data)
         
         let filteredEmails = data.emails || [];
         
